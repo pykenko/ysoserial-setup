@@ -1,0 +1,13 @@
+services:
+  ysoserial:
+    build:
+      context: .
+      args:
+        YSOSERIAL_VERSION: "0.0.6"
+    image: ysoserial:local
+    # Keep stdin/tty so you can run it interactively
+    stdin_open: true
+    tty: true
+    # Mount a host dir to drop generated payloads onto your machine
+    volumes:
+      - ./out:/out
